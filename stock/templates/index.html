@@ -1,0 +1,69 @@
+{% extends "base.html" %} {% block content %}
+<div class="query-section">
+  <div class="input-group">
+    <label for="stockCode">输入股票代码:</label>
+    <input type="text" id="stockCode" placeholder="例如: 600519" maxlength="6" />
+    <button id="queryBtn" onclick="queryStock()">查询</button>
+  </div>
+  <p class="hint">示例: 600519 (贵州茅台), 000001 (平安银行), 300750 (宁德时代)</p>
+</div>
+
+<div id="loading" class="loading" style="display: none">
+  <div class="spinner"></div>
+  <p>正在查询数据...</p>
+</div>
+
+<div id="error" class="error-message" style="display: none"></div>
+
+<div id="result" class="result-section" style="display: none">
+  <div class="stock-info">
+    <h2>股票信息</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="label">名称:</span>
+        <span class="value" id="stockName">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">代码:</span>
+        <span class="value" id="stockCodeDisplay">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">当前价格:</span>
+        <span class="value price" id="currentPrice">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">涨跌幅:</span>
+        <span class="value" id="changePercent">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">今开:</span>
+        <span class="value" id="openPrice">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">最高:</span>
+        <span class="value" id="highPrice">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">最低:</span>
+        <span class="value" id="lowPrice">-</span>
+      </div>
+      <div class="info-item">
+        <span class="label">成交量:</span>
+        <span class="value" id="volume">-</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-section">
+    <div class="chart-container">
+      <h3>实时价格折线图</h3>
+      <img id="lineChart" src="" alt="价格折线图" />
+    </div>
+
+    <div class="chart-container">
+      <h3>K 线蜡烛图</h3>
+      <img id="klineChart" src="" alt="K线蜡烛图" />
+    </div>
+  </div>
+</div>
+{% endblock %}
